@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'uk.ketan.radar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'uk.ketan.radar'
+        minSdk 26
+        targetSdk 34
+        versionCode 7
+        versionName '1.6'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // Your own key, made by build.sh and never committed. Without one, Android Studio's debug key is used.
+    def key = rootProject.file('flightradar.jks')
+    if (key.exists()) {
+        signingConfigs {
+            own {
+                storeFile key
+                storePassword System.getenv('RADAR_KEY_PASSWORD') ?: 'flightradar'
+                keyAlias 'radar'
+                keyPassword System.getenv('RADAR_KEY_PASSWORD') ?: 'flightradar'
+            }
+        }
+        buildTypes {
+            debug { signingConfig signingConfigs.own }
+            release { signingConfig signingConfigs.own }
+        }
+    }
+}
+
+dependencies { testImplementation 'org.json:json:20240303' }

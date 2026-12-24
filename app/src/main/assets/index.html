@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flight Radar</title>
+<style>
+@font-face{font-family:B612;src:url(B612-Regular.otf);font-weight:400}
+@font-face{font-family:B612;src:url(B612-Bold.otf);font-weight:700}
+:root{--ground:#0B1618;--panel:#15292B;--bar:#101F21;--line:#223B3D;--text:#E8F0EC;--soft:#9DB3AF;--go:#6FE0C8;--edge:#4FBEA8;--low:#FF9A3D;--mid:#F6E3A1;--high:#8CCBF2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--text);font:15px/21px B612,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;text-align:inherit}
+a{color:var(--go)}
+h1,h2,p{margin:0}
+h1{font-size:24px;line-height:30px}
+h2{font-size:16px;line-height:23px}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+[hidden]{display:none!important}
+.soft{color:var(--soft)}.small{font-size:14px;line-height:20px}.tiny{font-size:12px;line-height:18px;color:var(--soft)}
+#app{height:100%;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;overflow-y:auto;padding-bottom:16px}
+.top{padding:20px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+.icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:none}
+.icon svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{height:72px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bar);font-size:13px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--soft)}
+nav button[aria-current]{color:var(--go);font-weight:700}
+.scope{position:relative;border-radius:50%;margin:0 auto;flex:none}
+.scope .dish{position:absolute;inset:0;border-radius:50%;background:#0F2224;overflow:hidden}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(79,190,168,0) 285deg,rgba(79,190,168,.42) 360deg);animation:turn 6s linear infinite;will-change:transform}
+.corner{position:absolute;background:var(--panel);border-radius:50%}
+.corner.on{background:var(--go);color:var(--ground)}
+.quick .plane{transition-duration:.2s}
+.band{display:flex;align-items:center;gap:5px;min-height:44px;font-size:12px;color:var(--soft)}
+.band i{width:9px;height:9px;background:currentColor}
+.band[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .pill{background:var(--ground);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sky{position:relative;flex:1;min-height:0;overflow:hidden}
+.sky svg.view2{position:absolute;inset:0;width:100%;height:100%}
+.badge{display:inline-block;padding:0 8px;border-radius:9px;background:var(--go);color:var(--ground);font-size:11px;line-height:18px;font-weight:700;margin-left:8px;vertical-align:2px}
+.time{height:48px;border-radius:14px;border:1.5px solid var(--edge);background:var(--ground);padding:0 10px;color-scheme:dark}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sweep{animation:none}}
+.scope>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#35595A;overflow:visible}
+.tag{position:absolute;font-size:12px;line-height:14px;white-space:nowrap;pointer-events:none}
+.town{position:absolute;pointer-events:none;font-size:12px;line-height:14px;white-space:nowrap;color:#A9BEBA;text-shadow:0 0 3px #0F2224,0 0 3px #0F2224}
+.dot{position:absolute;pointer-events:none;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#A9BEBA}
+.dot.air{width:8px;height:8px;margin:-4px;border-radius:0;background:none;border:1.5px solid #A9BEBA}
+.plane{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid transparent;transition:transform .8s linear}
+.plane svg{width:24px;height:24px;fill:currentColor;stroke:#0B1618;stroke-width:1.6;paint-order:stroke}
+.name2{position:absolute;pointer-events:none;font-size:12px;line-height:14px;white-space:nowrap;z-index:1;text-shadow:0 0 3px #0B1618,0 0 3px #0B1618,0 0 4px #0B1618}
+.name2 small{display:block;font-size:11px;line-height:13px;color:#C9D6D3}
+.rain{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;opacity:.8}
+.icon.on{background:var(--go);color:var(--ground);border-radius:50%}
+input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--go)}
+.plane.on{border-color:var(--text);z-index:2}
+.seg{display:flex;background:var(--panel);border-radius:24px}
+.seg button{flex:1;min-height:48px;padding:0 6px;border-radius:24px;font-size:14px;text-align:center}
+.seg button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--go);color:var(--ground);font-weight:700}
+.pill{height:44px;padding:0 16px;border-radius:22px;background:var(--panel);font-size:14px}
+.card{display:block;width:calc(100% - 24px);margin:14px 12px 0;padding:16px;border-radius:20px;background:var(--panel)}
+.strip{margin:12px 12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.grid b{font-size:17px;line-height:25px}
+.rows{padding:0 20px}
+.row{width:100%;display:flex;align-items:center;gap:14px;min-height:88px;padding:10px 0;border-top:1px solid var(--line)}
+.row>svg{width:32px;height:32px;fill:currentColor;flex:none}
+.row .main{flex:1;min-width:0;color:var(--text)}
+.row .end{text-align:right;flex:none}
+.big{height:52px;padding:0 20px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.big.fill{background:var(--go);color:var(--ground)}
+.big.line{border:1.5px solid var(--edge);color:var(--go);width:100%}
+.big.dim{background:var(--panel);font-weight:400}
+.switch{width:56px;height:48px;padding:8px 0;flex:none}
+.switch i{display:block;width:56px;height:32px;border-radius:16px;background:var(--line);padding:4px}
+.switch i::after{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:transform .15s}
+.switch[aria-checked=true] i{background:var(--go)}
+.switch[aria-checked=true] i::after{transform:translateX(24px);background:var(--ground)}
+.field{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--edge);background:var(--ground);padding:0 14px;user-select:text;-webkit-user-select:text}
+.field::placeholder{color:#8AA19D}
+.stack{display:flex;flex-direction:column;gap:24px;padding:0 20px 12px}
+.stack section>.small{margin:2px 0 10px}
+.notice{margin:0 20px 12px;padding:12px 16px;border-radius:14px;background:#3A2A14;color:#FFD9AE;font-size:14px;line-height:20px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.notice button{color:#FFD9AE;font-weight:700;min-height:44px;flex:none;text-decoration:underline}
+.empty{padding:32px 20px;color:var(--soft);text-align:center}
+dialog{border:0;padding:20px;border-radius:24px;background:var(--panel);color:var(--text);width:calc(100% - 32px);max-width:440px;max-height:92%;overflow-y:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .seg{background:var(--ground)}
+dialog .stack{padding:16px 0 0;gap:18px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;padding:14px 16px;border-radius:14px;background:var(--text);color:var(--ground);font-size:14px;line-height:20px;z-index:9}
+.desk{height:100%;background:#000;display:flex;align-items:center;gap:5vw;padding:12px 3.5vw}
+.desk .info{flex:1;min-width:0;height:100%;padding:10px 0;display:flex;flex-direction:column}
+.desk .name{font-size:clamp(34px,14vh,64px);line-height:1.15;font-weight:700;white-space:nowrap}
+.desk b{font-size:clamp(20px,7vh,28px);line-height:1.35}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="places.js"></script>
+<script src="satellite.min.js"></script>
+<script src="iss.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

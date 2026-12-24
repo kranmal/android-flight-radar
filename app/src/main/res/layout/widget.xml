@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/w_body"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_back"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView android:id="@+id/w_name" style="@style/WidgetText" android:text="Flight Radar" android:textSize="22sp" android:textStyle="bold" android:layout_marginEnd="88dp" />
+        <TextView android:id="@+id/w_what" style="@style/WidgetText" android:text="Looking for aircraft" />
+        <TextView android:id="@+id/w_where" style="@style/WidgetText" android:textColor="#FF9A3D" />
+        <TextView android:id="@+id/w_next" style="@style/WidgetText" android:textColor="#9DB3AF" android:layout_marginTop="6dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/w_refresh"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:gravity="center"
+        android:contentDescription="Refresh"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="14dp">
+        <TextView android:id="@+id/w_time" style="@style/WidgetText" android:layout_width="wrap_content" android:textColor="#9DB3AF" android:textSize="12sp" />
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="6dp" android:src="@drawable/ic_refresh" />
+    </LinearLayout>
+</FrameLayout>
