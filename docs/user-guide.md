@@ -1,5 +1,7 @@
 # User guide
 
+This describes the Android app. The iPhone app works the same way, apart from the [differences listed in the README](../README.md#iphone).
+
 ## First start
 
 Allow location so the radar can centre on you. If you say no, it starts over London; choose your own place in **Settings > Radar centre**. Planes usually appear within a few seconds.

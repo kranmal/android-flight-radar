@@ -1,5 +1,7 @@
 # How it works
 
+This page describes the Android app first. The iPhone app is [further down](#iphone-app).
+
 The screens are a web page inside the app. Java fetches the data, runs the alerts and talks to the phone. This lets the screens be tested in a desktop browser. There are no Android libraries to download.
 
 ```
@@ -62,6 +64,17 @@ export RADAR_KEY_PASSWORD='something long'
 ```
 
 Android Studio uses the same key if it is there, otherwise its own debug key.
+
+## iPhone app
+
+`ios` holds a separate app written in Swift and SwiftUI. It follows the same rules and limits as the Android one, and reads the same fonts, place list, airline list and `iss.js` from `app/src/main/assets`.
+
+| Folder | Purpose |
+|---|---|
+| `Shared` | Calculations, feeds, names and settings, used by the app and the widget |
+| `FlightRadar` | Screens, rain, alerts, logbook, compass, Space Station |
+| `FlightRadarWidgets` | Home Screen widget |
+| `FlightRadarTests` | Checks for the calculations. Run them in Xcode with Product > Test |
 
 ## Before publishing on Google Play
 

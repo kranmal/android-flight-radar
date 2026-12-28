@@ -1,0 +1,292 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		5C1E00000000000000000100 = {isa = PBXFileReference; lastKnownFileType = file; name = "B612-Regular.otf"; path = "../app/src/main/assets/B612-Regular.otf"; sourceTree = "<group>";};
+		5C1E00000000000000000200 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000100;};
+		5C1E00000000000000000300 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000100;};
+		5C1E00000000000000000101 = {isa = PBXFileReference; lastKnownFileType = file; name = "B612-Bold.otf"; path = "../app/src/main/assets/B612-Bold.otf"; sourceTree = "<group>";};
+		5C1E00000000000000000201 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000101;};
+		5C1E00000000000000000301 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000101;};
+		5C1E00000000000000000102 = {isa = PBXFileReference; lastKnownFileType = text; name = "B612-licence.txt"; path = "../app/src/main/assets/B612-licence.txt"; sourceTree = "<group>";};
+		5C1E00000000000000000202 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000102;};
+		5C1E00000000000000000103 = {isa = PBXFileReference; lastKnownFileType = text; name = "airlines.txt"; path = "../app/src/main/assets/airlines.txt"; sourceTree = "<group>";};
+		5C1E00000000000000000203 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000103;};
+		5C1E00000000000000000303 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000103;};
+		5C1E00000000000000000104 = {isa = PBXFileReference; lastKnownFileType = text; name = "places.js"; path = "../app/src/main/assets/places.js"; sourceTree = "<group>";};
+		5C1E00000000000000000204 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000104;};
+		5C1E00000000000000000105 = {isa = PBXFileReference; lastKnownFileType = text; name = "satellite.min.js"; path = "../app/src/main/assets/satellite.min.js"; sourceTree = "<group>";};
+		5C1E00000000000000000205 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000105;};
+		5C1E00000000000000000106 = {isa = PBXFileReference; lastKnownFileType = text; name = "iss.js"; path = "../app/src/main/assets/iss.js"; sourceTree = "<group>";};
+		5C1E00000000000000000206 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000106;};
+		5C1E00000000000000000107 = {isa = PBXFileReference; lastKnownFileType = text; name = "satellite-licence.txt"; path = "../app/src/main/assets/satellite-licence.txt"; sourceTree = "<group>";};
+		5C1E00000000000000000207 = {isa = PBXBuildFile; fileRef = 5C1E00000000000000000107;};
+		5C1E00000000000000000400 = {isa = PBXGroup; name = "Android assets"; children = (5C1E00000000000000000100, 5C1E00000000000000000101, 5C1E00000000000000000102, 5C1E00000000000000000103, 5C1E00000000000000000104, 5C1E00000000000000000105, 5C1E00000000000000000106, 5C1E00000000000000000107,); sourceTree = "<group>";};
+		5C1E0000000000000000000C = {
+			isa = PBXBuildFile;
+			fileRef = 5C1E00000000000000000008;
+			settings = {ATTRIBUTES = (RemoveHeadersOnCopy,);};
+		};
+		5C1E00000000000000000013 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C1E00000000000000000011;
+			proxyType = 1;
+			remoteGlobalIDString = 5C1E00000000000000000012;
+			remoteInfo = FlightRadarWidgets;
+		};
+		5C1E00000000000000000016 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C1E00000000000000000011;
+			proxyType = 1;
+			remoteGlobalIDString = 5C1E00000000000000000015;
+			remoteInfo = FlightRadar;
+		};
+		5C1E0000000000000000000D = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (5C1E0000000000000000000C,);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000007 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = FlightRadar.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5C1E00000000000000000008 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = FlightRadarWidgets.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5C1E00000000000000000009 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = FlightRadarTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5C1E00000000000000000001 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FlightRadar;
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000002 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FlightRadarWidgets;
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000003 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FlightRadarTests;
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000004 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000006 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000019 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E0000000000000000001F = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000025 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E0000000000000000000A = {
+			isa = PBXGroup;
+			children = (5C1E00000000000000000007, 5C1E00000000000000000008, 5C1E00000000000000000009,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5C1E0000000000000000000B = {
+			isa = PBXGroup;
+			children = (5C1E00000000000000000001, 5C1E00000000000000000002, 5C1E00000000000000000004, 5C1E00000000000000000003, 5C1E00000000000000000006, 5C1E00000000000000000400, 5C1E0000000000000000000A,);
+			sourceTree = "<group>";
+		};
+		5C1E00000000000000000012 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C1E00000000000000000023;
+			buildPhases = (5C1E0000000000000000001E, 5C1E0000000000000000001F, 5C1E00000000000000000020,);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (5C1E00000000000000000002, 5C1E00000000000000000004,);
+			name = FlightRadarWidgets;
+			productName = FlightRadarWidgets;
+			productReference = 5C1E00000000000000000008;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5C1E00000000000000000015 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C1E0000000000000000001D;
+			buildPhases = (5C1E00000000000000000018, 5C1E00000000000000000019, 5C1E0000000000000000001A, 5C1E0000000000000000000D,);
+			buildRules = ();
+			dependencies = (5C1E00000000000000000014,);
+			fileSystemSynchronizedGroups = (5C1E00000000000000000001, 5C1E00000000000000000004,);
+			name = FlightRadar;
+			productName = FlightRadar;
+			productReference = 5C1E00000000000000000007;
+			productType = "com.apple.product-type.application";
+		};
+		5C1E0000000000000000002A = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C1E00000000000000000029;
+			buildPhases = (5C1E00000000000000000024, 5C1E00000000000000000025, 5C1E00000000000000000026,);
+			buildRules = ();
+			dependencies = (5C1E00000000000000000017,);
+			fileSystemSynchronizedGroups = (5C1E00000000000000000003,);
+			name = FlightRadarTests;
+			productName = FlightRadarTests;
+			productReference = 5C1E00000000000000000009;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5C1E00000000000000000011 = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; TargetAttributes = {5C1E0000000000000000002A = {TestTargetID = 5C1E00000000000000000015;};};};
+			buildConfigurationList = 5C1E00000000000000000010;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = 5C1E0000000000000000000B;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5C1E0000000000000000000A;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (5C1E00000000000000000015, 5C1E00000000000000000012, 5C1E0000000000000000002A,);
+		};
+		5C1E0000000000000000001A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (5C1E00000000000000000200, 5C1E00000000000000000201, 5C1E00000000000000000202, 5C1E00000000000000000203, 5C1E00000000000000000204, 5C1E00000000000000000205, 5C1E00000000000000000206, 5C1E00000000000000000207,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000020 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (5C1E00000000000000000300, 5C1E00000000000000000301, 5C1E00000000000000000303,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000026 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000018 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E0000000000000000001E = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000024 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1E00000000000000000014 = {
+			isa = PBXTargetDependency;
+			target = 5C1E00000000000000000012;
+			targetProxy = 5C1E00000000000000000013;
+		};
+		5C1E00000000000000000017 = {
+			isa = PBXTargetDependency;
+			target = 5C1E00000000000000000015;
+			targetProxy = 5C1E00000000000000000016;
+		};
+		5C1E0000000000000000000E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; GCC_WARN_UNUSED_VARIABLE = YES; COPY_PHASE_STRIP = NO; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;};
+			name = Debug;
+		};
+		5C1E0000000000000000000F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; GCC_WARN_UNUSED_VARIABLE = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;};
+			name = Release;
+		};
+		5C1E0000000000000000001B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar; INFOPLIST_FILE = "Config/FlightRadar-Info.plist"; CODE_SIGN_ENTITLEMENTS = "Config/FlightRadar.entitlements"; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = "Flight Radar"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel"; INFOPLIST_KEY_UIUserInterfaceStyle = Dark; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used only if you choose your own aircraft receiver on your home network."; INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is the centre of the radar, so it can show the aircraft flying near you."; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);};
+			name = Debug;
+		};
+		5C1E0000000000000000001C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar; INFOPLIST_FILE = "Config/FlightRadar-Info.plist"; CODE_SIGN_ENTITLEMENTS = "Config/FlightRadar.entitlements"; ENABLE_PREVIEWS = YES; INFOPLIST_KEY_CFBundleDisplayName = "Flight Radar"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel"; INFOPLIST_KEY_UIUserInterfaceStyle = Dark; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used only if you choose your own aircraft receiver on your home network."; INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location is the centre of the radar, so it can show the aircraft flying near you."; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);};
+			name = Release;
+		};
+		5C1E00000000000000000021 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar.widgets; INFOPLIST_FILE = "Config/Widgets-Info.plist"; CODE_SIGN_ENTITLEMENTS = "Config/FlightRadar.entitlements"; INFOPLIST_KEY_CFBundleDisplayName = "Flight Radar"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);};
+			name = Debug;
+		};
+		5C1E00000000000000000022 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar.widgets; INFOPLIST_FILE = "Config/Widgets-Info.plist"; CODE_SIGN_ENTITLEMENTS = "Config/FlightRadar.entitlements"; INFOPLIST_KEY_CFBundleDisplayName = "Flight Radar"; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks",);};
+			name = Release;
+		};
+		5C1E00000000000000000027 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar.tests; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlightRadar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FlightRadar";};
+			name = Debug;
+		};
+		5C1E00000000000000000028 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = Q4TJ33D25M; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0; GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = NO; PRODUCT_BUNDLE_IDENTIFIER = io.github.kranmal.flightradar.tests; BUNDLE_LOADER = "$(TEST_HOST)"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FlightRadar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FlightRadar";};
+			name = Release;
+		};
+		5C1E00000000000000000010 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (5C1E0000000000000000000E, 5C1E0000000000000000000F,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C1E0000000000000000001D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (5C1E0000000000000000001B, 5C1E0000000000000000001C,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C1E00000000000000000023 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (5C1E00000000000000000021, 5C1E00000000000000000022,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C1E00000000000000000029 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (5C1E00000000000000000027, 5C1E00000000000000000028,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 5C1E00000000000000000011;
+}
