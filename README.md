@@ -1,6 +1,6 @@
 # Android Flight Radar
 
-A live flight radar for Android phones. It shows the planes around you on a round, sweeping scope, with their airline, route, type and height, and tells you when something interesting flies over.
+A live flight radar for Android phones and iPhone. It shows the planes around you on a round, sweeping scope, with their airline, route, type and height, and tells you when something interesting flies over.
 
 There is no account, API key or server. It is the phone version of [ESP32 Flight Radar](https://github.com/kranmal/esp32-flight-radar).
 
@@ -33,7 +33,11 @@ Planes are coloured by height: orange below 5,000 ft, yellow below 20,000 ft and
 
 ## Install
 
-You need Android 8.0 or newer. There is no ready-made download yet, so build it first. Either:
+There is no ready-made download yet, so build it first.
+
+### Android
+
+You need Android 8.0 or newer. Either:
 
 **Android Studio:** clone the repository, open the folder and press Run.
 
@@ -49,13 +53,23 @@ sudo apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java andr
 
 This makes `FlightRadar.apk`. Copy it to your phone and open it. Building is explained further in [How it works](docs/how-it-works.md#building).
 
+### iPhone
+
+You need iOS 18 or newer, and a Mac with Xcode. Open `ios/FlightRadar.xcodeproj`, choose an iPhone or a simulator, and press Run. To install it on your own iPhone, first choose your team under **Signing & Capabilities** for both the FlightRadar and FlightRadarWidgets targets.
+
+The iPhone app has the same features, with these differences:
+
+- With the app closed, iOS decides when it may check for planes: at best every 15 minutes, and sometimes not at all. Leave the app open to get every alert.
+- You add the widget yourself from the Home Screen. The app can't do it for you.
+- Pointing at the sky and turning with you need a real iPhone, because the simulator has no compass.
+
 ## Use it
 
 See the [user guide](docs/user-guide.md).
 
 ## Status
 
-This is an early version. The calculations have automatic checks and the screens have been tested in a desktop browser. The `build.sh` route is the one used so far; the Android Studio build has not been tested. Location, compass, widget, speech and background alerts depend on the phone and need more testing on real devices.
+This is an early version. The calculations have automatic checks and the screens have been tested in a desktop browser. The `build.sh` route is the one used so far; the Android Studio build has not been tested. The iPhone app has been run on the iPhone 17 simulator with live data. It installs and opens on a real iPhone 17, but its features have not been checked there yet. Location, compass, widget, speech and background alerts depend on the phone and need more testing on real devices.
 
 ## Limits
 
